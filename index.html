@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dopamine Farm</title>
+<meta name="description" content="How many of the years you have left go to your phone.">
+<meta property="og:title" content="The Dopamine Farm">
+<meta property="og:description" content="How many of the years you have left go to your phone.">
+<meta name="theme-color" content="#e6e2dc">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e6e2dc;
+    --card: #f4f2ee;
+    --ink: #2a2724;
+    --soft: #6b6560;
+    --line: rgba(42, 39, 36, 0.12);
+    --phone: #8f2d24;
+    --sleep: #7c8388;
+    --work: #6a5b4b;
+    --lived: #c8c2b8;
+    --yours: #b7b1a8;
+    --track: #e7e3dc;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Nunito, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    background: var(--bg);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+  }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(42, 39, 36, 0.06);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(42, 39, 36, 0.08);
+    padding: 22px 22px 16px;
+  }
+
+  h1 {
+    font-family: Lora, Palatino, "Palatino Linotype", serif;
+    font-weight: 500;
+    font-size: 2.15rem;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; }
+
+  .mast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  #open-card {
+    font-size: 13.5px;
+    padding: 8px 12px;
+  }
+
+  .kicker {
+    margin: 10px 0 0;
+    color: var(--soft);
+    font-size: 14px;
+  }
+  .pct {
+    font-family: Lora, Palatino, serif;
+    font-weight: 500;
+    font-size: clamp(3.6rem, 14vw, 5.25rem);
+    line-height: 1.12;
+    margin: 16px 0 0;
+    letter-spacing: -0.03em;
+    color: var(--phone);
+  }
+  .of {
+    margin: 4px 0 0;
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1.35;
+    max-width: 18rem;
+  }
+  .quiet { margin: 6px 0 0; color: var(--soft); }
+  .section-label {
+    margin: 18px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .life { margin-top: 0; }
+  .track {
+    display: flex;
+    height: 22px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--track);
+  }
+  .track i { display: block; height: 100%; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--soft);
+    font-size: 13.5px;
+  }
+  .chips li { display: flex; gap: 6px; align-items: center; }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .day {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .pie-wrap { position: relative; width: 132px; height: 132px; }
+  .pie-wrap svg { width: 100%; height: 100%; display: block; }
+  .pie-center {
+    position: absolute;
+    inset: 26px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .pie-center b {
+    font-family: Lora, Palatino, serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .pie-center span {
+    color: var(--soft);
+    font-size: 11px;
+  }
+
+  .spans {
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .spans div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .spans dt { color: var(--soft); }
+  .spans dd { margin: 0; font-weight: 700; }
+
+  .controls { margin-top: 8px; }
+  .controls h2 {
+    margin: 0 0 8px;
+    font-family: Lora, Palatino, serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+  }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(120, 84, 64, 0.08);
+  }
+  button[aria-pressed="true"], button.primary {
+    background: var(--ink);
+    color: #fff8f2;
+    box-shadow: none;
+  }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid #8f2d24;
+    outline-offset: 2px;
+  }
+
+  .row { padding: 12px 0 4px; }
+  .row label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .row .hint { font-weight: 400; color: var(--soft); }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .top label { font-weight: 700; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--track);
+    margin: 6px 0 0;
+  }
+  input[type="range"]:focus { outline: none; }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 14px;
+    border-radius: 999px;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: #f4f2ee;
+    box-shadow: 0 2px 8px rgba(90, 50, 30, 0.25);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: #f4f2ee;
+    box-shadow: 0 2px 8px rgba(90, 50, 30, 0.25);
+    cursor: pointer;
+  }
+  .hours {
+    width: 4.2rem;
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: right;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 2px;
+  }
+
+  .basis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .basis p { width: 100%; margin: 0; color: var(--soft); font-size: 13px; }
+  #post {
+    width: 100%;
+    margin-top: 8px;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
+    border: none;
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 6.5rem;
+  }
+  dialog {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
+  dialog::backdrop { background: rgba(42, 39, 36, 0.48); }
+  .pop {
+    width: min(420px, calc(100vw - 24px));
+    background: var(--card);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 24px 60px rgba(42, 39, 36, 0.22);
+  }
+  .pop-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .pop-top p {
+    margin: 0;
+    font-family: Lora, Palatino, serif;
+    font-size: 1.2rem;
+  }
+  #card-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: var(--bg);
+  }
+  .pop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #pop-status {
+    min-height: 1.2em;
+    margin: 8px 0 0;
+    color: var(--soft);
+    font-size: 14px;
+  }
+  #card-canvas {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .note {
+    margin: 16px 0 0;
+    color: var(--soft);
+    font-size: 12.5px;
+  }
+  .note a { color: inherit; }
+  #math-error {
+    display: none;
+    background: #8f2d24;
+    color: white;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 420px) {
+    .day { grid-template-columns: 116px 1fr; gap: 10px; }
+    .pie-wrap { width: 116px; height: 116px; }
+    .card { padding: 18px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="n">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+
+  <div class="wrap">
+    <div id="math-error" role="alert">The life math failed a built-in check. Don't trust the figures on this page.</div>
+    <article class="card">
+      <header class="mast">
+        <h1>The <em>Dopamine Farm</em></h1>
+        <button type="button" id="open-card">Share my dopamine farm</button>
+      </header>
+
+      <section aria-live="polite">
+        <p class="pct" id="pct">9 years</p>
+        <p class="of" id="of">of the 54 years you have left, on your phone.</p>
+        <p class="kicker" id="kicker">Age 25 · 4 hours a day</p>
+
+        <p class="section-label">Where a life goes</p>
+        <div class="life">
+          <div class="track" id="track" aria-hidden="true"></div>
+          <ul class="chips" id="chips"></ul>
+        </div>
+
+        <p class="section-label">Where a day goes</p>
+        <div class="day">
+          <div class="pie-wrap">
+            <svg viewBox="0 0 42 42" role="img" aria-labelledby="pie-title">
+              <title id="pie-title">A day</title>
+              <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e7e3dc" stroke-width="6"></circle>
+              <g id="slices"></g>
+            </svg>
+            <div class="pie-center">
+              <b id="ring-hours">0</b>
+              <span>on the phone</span>
+            </div>
+          </div>
+          <ul class="chips" id="legend"></ul>
+        </div>
+
+        <dl class="spans">
+          <div><dt>This week</dt><dd id="span-week"></dd></div>
+          <div><dt>This month</dt><dd id="span-month"></dd></div>
+          <div><dt>This year</dt><dd id="span-year"></dd></div>
+          <div><dt>The years left</dt><dd id="span-life"></dd></div>
+        </dl>
+      </section>
+
+      <section class="controls">
+        <h2>Your day</h2>
+        <div class="row">
+          <div class="top">
+            <label for="range-age">Your age</label>
+            <input class="hours" id="hours-age" type="number" inputmode="numeric" min="0" max="110" step="1" value="25" aria-label="Age in years">
+          </div>
+          <input type="range" id="range-age" min="0" max="90" step="1" value="25" data-color="#6a5b4b">
+        </div>
+        <div class="row">
+          <div class="top">
+            <label for="range-sleep">Sleep <span class="hint">hours a night</span></label>
+            <input class="hours" id="hours-sleep" type="number" inputmode="decimal" min="0" max="16" step="0.5" value="8" aria-label="Sleep hours a night">
+          </div>
+          <input type="range" id="range-sleep" min="0" max="12" step="0.5" value="8" data-color="#7c8388">
+        </div>
+        <div class="row">
+          <div class="top">
+            <label for="range-work">Work <span class="hint">hours a week</span></label>
+            <input class="hours" id="hours-work" type="number" inputmode="decimal" min="0" max="80" step="1" value="40" aria-label="Work hours a week">
+          </div>
+          <input type="range" id="range-work" min="0" max="60" step="1" value="40" data-color="#6a5b4b">
+        </div>
+        <div class="presets" role="group" aria-label="Screen time examples">
+          <button type="button" data-preset="2">2h</button>
+          <button type="button" data-preset="4">4h</button>
+          <button type="button" data-preset="6">6h</button>
+          <button type="button" data-preset="8">8h</button>
+        </div>
+        <div class="row">
+          <div class="top">
+            <label for="range-screen">Screen time <span class="hint">hours a day</span></label>
+            <input class="hours" id="hours-screen" type="number" inputmode="decimal" min="0" max="24" step="0.1" value="4" aria-label="Screen time hours a day">
+          </div>
+          <input type="range" id="range-screen" min="0" max="16" step="0.1" value="4" data-color="#8f2d24">
+        </div>
+        <p class="quiet" id="cap"></p>
+
+        <div class="basis" role="group" aria-label="Life expectancy basis">
+          <p>Years left use a U.S. life expectancy</p>
+          <button type="button" data-basis="all" aria-pressed="true">Everyone 79</button>
+          <button type="button" data-basis="m" aria-pressed="false">Men 76.5</button>
+          <button type="button" data-basis="f" aria-pressed="false">Women 81.4</button>
+        </div>
+
+      </section>
+
+      <p class="note">
+        The years above are your daily phone hours divided by 24, times the years you have left.
+        Years left are life expectancy minus your age. The years already lived are gone.
+        Sleep and a work week change the day and the life bar. They do not change the years on the phone.
+        Phone hours divided by the free hours left in a day, after sleep and after a work week spread across seven days, is a different number.
+        Life expectancy is the NCHS figure at birth for the United States in 2024: 79.0 years, 76.5 for men, 81.4 for women
+        (<a href="https://stacks.cdc.gov/view/cdc/252458">United States Life Tables, 2024</a>).
+        A month is 365.25 ÷ 12 days. This is the rest of a statistical life, not a forecast of yours.
+      </p>
+      <div id="result" hidden></div>
+    </article>
+  </div>
+
+  <dialog id="card-pop">
+    <div class="pop">
+      <div class="pop-top">
+        <p>Your card</p>
+        <button type="button" id="close-card">Close</button>
+      </div>
+      <img id="card-preview" alt="" width="1080" height="1080">
+      <div class="pop-actions">
+        <button type="button" id="share-image" class="primary">Share image</button>
+        <button type="button" id="save-image">Save image</button>
+        <button type="button" id="copy-caption">Copy words</button>
+      </div>
+      <p id="pop-status" role="status"></p>
+      <textarea id="post" hidden readonly></textarea>
+    </div>
+  </dialog>
+  <canvas id="card-canvas" width="1080" height="1080" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var YEAR_DAYS = 365.25;
+  var LIFE = { all: 79.0, m: 76.5, f: 81.4 };
+  var FIELDS = {
+    age: { min: 0, max: 110, places: 0 },
+    sleep: { min: 0, max: 16, places: 2 },
+    work: { min: 0, max: 80, places: 2 },
+    screen: { min: 0, max: 24, places: 2 }
+  };
+
+  var state = { basis: "all", age: 25, sleep: 8, work: 40, screen: 4, capped: false };
+
+  function roundTo(n, places) {
+    var factor = Math.pow(10, places);
+    return Math.round(n * factor) / factor;
+  }
+
+  function parts(age, sleep, workWeek, screen, le) {
+    var workDay = workWeek / 7;
+    var free = 24 - sleep - workDay;
+    var remaining = Math.max(0, le - age);
+    var lived = Math.min(Math.max(age, 0), le);
+    var phoneYears = (screen / 24) * remaining;
+    var sleepYears = (sleep / 24) * remaining;
+    var workYears = (workDay / 24) * remaining;
+    var yoursYears = remaining - sleepYears - workYears - phoneYears;
+    return {
+      workDay: workDay,
+      free: free,
+      pctFree: free > 0.05 ? (screen / free) * 100 : null,
+      remaining: remaining,
+      lived: lived,
+      phoneYears: phoneYears,
+      sleepYears: sleepYears,
+      workYears: workYears,
+      yoursYears: yoursYears,
+      week: screen * 7,
+      month: screen * (YEAR_DAYS / 12),
+      year: screen * YEAR_DAYS,
+      overflow: sleep + workDay + screen > 24 + 1e-9
+    };
+  }
+
+  function assertMath() {
+    var g = parts(25, 8, 40, 4, 79);
+    var free = 24 - 8 - (40 / 7);
+    var ok = Math.abs(g.free - free) < 1e-9
+      && Math.abs(g.pctFree - (4 / free) * 100) < 1e-9
+      && g.remaining === 54
+      && g.lived === 25
+      && g.phoneYears === 9
+      && g.sleepYears === 18
+      && Math.abs(g.workYears - ((40 / 7) / 24) * 54) < 1e-9
+      && Math.abs(g.lived + g.sleepYears + g.workYears + g.phoneYears + g.yoursYears - 79) < 1e-6
+      && parts(79, 8, 40, 4, 79).remaining === 0
+      && parts(90, 8, 40, 4, 79).pctFree !== null
+      && parts(25, 16, 80, 4, 79).free < 0
+      && parts(25, 16, 80, 4, 79).pctFree === null;
+    if (!ok) document.getElementById("math-error").style.display = "block";
+    return ok;
+  }
+
+  function fmtPlaces(n, places) {
+    var rounded = roundTo(n, places);
+    var negative = rounded < 0;
+    var fixed = Math.abs(rounded).toFixed(places);
+    var bits = fixed.split(".");
+    var withComma = Number(bits[0]).toLocaleString("en-US");
+    var dec = bits[1] ? bits[1].replace(/0+$/, "") : "";
+    var body = dec ? withComma + "." + dec : withComma;
+    return negative ? "-" + body : body;
+  }
+
+  function fmtHours(h) { return fmtPlaces(h, 2); }
+  function fmtYears(y) {
+    var r = roundTo(y, 1);
+    return fmtPlaces(y, 1) + (r === 1 ? " year" : " years");
+  }
+  function fmtPct(p) { return fmtPlaces(p, 1) + "%"; }
+
+  function le() { return LIFE[state.basis]; }
+  function model() { return parts(state.age, state.sleep, state.work, state.screen, le()); }
+
+  function readQuery() {
+    var q = new URLSearchParams(location.search);
+    ["age", "sleep", "work", "screen", "h"].forEach(function (key) {
+      var name = key === "h" ? "screen" : key;
+      if (!q.has(key)) return;
+      var n = Number(q.get(key));
+      if (!Number.isFinite(n)) return;
+      var spec = FIELDS[name];
+      state[name] = roundTo(Math.min(spec.max, Math.max(spec.min, n)), spec.places);
+    });
+    var basis = q.get("basis");
+    if (basis === "m" || basis === "f" || basis === "all") state.basis = basis;
+  }
+
+  function writeQuery() {
+    var q = new URLSearchParams();
+    q.set("age", String(state.age));
+    q.set("sleep", String(state.sleep));
+    q.set("work", String(state.work));
+    q.set("h", String(state.screen));
+    q.set("basis", state.basis);
+    history.replaceState(null, "", "?" + q.toString());
+  }
+
+  function setField(name, value) {
+    var spec = FIELDS[name];
+    var n = Number(value);
+    if (!Number.isFinite(n)) n = 0;
+    state.capped = n > spec.max + 1e-9 || n < spec.min - 1e-9;
+    state[name] = roundTo(Math.min(spec.max, Math.max(spec.min, n)), spec.places);
+  }
+
+  function chip(list, color, text) {
+    var li = document.createElement("li");
+    var sw = document.createElement("i");
+    sw.className = "swatch";
+    sw.style.background = color;
+    li.appendChild(sw);
+    li.appendChild(document.createTextNode(text));
+    list.appendChild(li);
+  }
+
+  function paintSlider(id, value) {
+    var el = document.getElementById(id);
+    var min = Number(el.min);
+    var max = Number(el.max);
+    var shown = Math.min(max, Math.max(min, value));
+    var p = ((shown - min) / (max - min)) * 100;
+    var color = el.dataset.color;
+    el.style.background = "linear-gradient(90deg, " + color + " " + p + "%, #e7e3dc " + p + "%)";
+    el.style.borderRadius = "999px";
+  }
+
+  function addSlice(parent, color, start, size) {
+    if (size <= 0) return;
+    var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", "21");
+    circle.setAttribute("cy", "21");
+    circle.setAttribute("r", "15.9155");
+    circle.setAttribute("fill", "none");
+    circle.setAttribute("stroke", color);
+    circle.setAttribute("stroke-width", "6");
+    circle.setAttribute("stroke-linecap", "butt");
+    circle.setAttribute("stroke-dasharray", size + " " + (100 - size));
+    circle.setAttribute("stroke-dashoffset", String(-start));
+    circle.setAttribute("transform", "rotate(-90 21 21)");
+    parent.appendChild(circle);
+  }
+
+  function render() {
+    var m = model();
+    var result = document.getElementById("result");
+    result.dataset.free = String(m.free);
+    result.dataset.pct = m.pctFree === null ? "" : String(m.pctFree);
+    result.dataset.remaining = String(m.remaining);
+    result.dataset.phoneYears = String(m.phoneYears);
+    result.dataset.lived = String(m.lived);
+    result.dataset.screen = String(state.screen);
+    result.dataset.age = String(state.age);
+
+    document.getElementById("kicker").textContent = "Age " + fmtPlaces(state.age, 0)
+      + " · " + fmtHours(state.screen) + " hours a day";
+    document.getElementById("pct").textContent = fmtYears(m.phoneYears);
+
+    if (m.remaining <= 0) {
+      document.getElementById("of").textContent = "This life table ends at " + le().toFixed(1) + ". Nothing is left to spend.";
+    } else {
+      document.getElementById("of").textContent = "of the " + fmtYears(m.remaining) + " you have left, on your phone.";
+    }
+
+    var track = document.getElementById("track");
+    track.replaceChildren();
+    var chips = document.getElementById("chips");
+    chips.replaceChildren();
+    var segs = [
+      ["#c8c2b8", m.lived, "Lived " + fmtPlaces(m.lived, 1) + "y"],
+      ["#7c8388", m.sleepYears, "Sleep " + fmtPlaces(m.sleepYears, 1) + "y"],
+      ["#6a5b4b", m.workYears, "Work " + fmtPlaces(m.workYears, 1) + "y"],
+      ["#8f2d24", m.phoneYears, "Phone " + fmtPlaces(m.phoneYears, 1) + "y"],
+      ["#b7b1a8", Math.max(0, m.yoursYears), "Left " + fmtPlaces(Math.max(0, m.yoursYears), 1) + "y"]
+    ].filter(function (seg) { return seg[1] > 0; });
+    var segSum = segs.reduce(function (sum, seg) { return sum + seg[1]; }, 0) || 1;
+    segs.forEach(function (seg) {
+      var bit = document.createElement("i");
+      bit.style.width = (seg[1] / segSum) * 100 + "%";
+      bit.style.background = seg[0];
+      track.appendChild(bit);
+      chip(chips, seg[0], seg[2]);
+    });
+
+    var slices = document.getElementById("slices");
+    slices.replaceChildren();
+    var legend = document.getElementById("legend");
+    legend.replaceChildren();
+    var dayBits = [
+      ["#8f2d24", state.screen, "Phone"],
+      ["#7c8388", state.sleep, "Sleep"],
+      ["#6a5b4b", m.workDay, "Work"],
+      ["#b7b1a8", Math.max(0, 24 - state.sleep - m.workDay - state.screen), "Left"]
+    ];
+    var drawTotal = dayBits.reduce(function (sum, bit) { return sum + Math.max(0, bit[1]); }, 0) || 1;
+    var cursor = 0;
+    dayBits.forEach(function (bit) {
+      if (bit[1] <= 0) return;
+      var size = (Math.max(0, bit[1]) / drawTotal) * 100;
+      addSlice(slices, bit[0], cursor, size);
+      cursor += size;
+      chip(legend, bit[0], bit[2] + " " + fmtHours(bit[1]) + "h");
+    });
+    document.getElementById("ring-hours").textContent = fmtHours(state.screen);
+    document.getElementById("pie-title").textContent = "A day. Phone " + fmtHours(state.screen)
+      + " hours, sleep " + fmtHours(state.sleep) + " hours, work " + fmtHours(m.workDay) + " hours.";
+
+    document.getElementById("span-week").textContent = fmtHours(m.week) + " h";
+    document.getElementById("span-month").textContent = fmtHours(m.month) + " h";
+    document.getElementById("span-year").textContent = fmtHours(m.year) + " h";
+    document.getElementById("span-life").textContent = fmtYears(m.phoneYears);
+
+    document.getElementById("cap").textContent = state.capped
+      ? "That number got pulled back. A day, a week, and an age only go so far."
+      : m.overflow
+        ? "Sleep, work, and the phone add up to more than a day."
+        : "";
+
+    ["age", "sleep", "work", "screen"].forEach(function (name) {
+      paintSlider("range-" + name, state[name]);
+      var num = document.getElementById("hours-" + name);
+      var range = document.getElementById("range-" + name);
+      if (document.activeElement !== num) num.value = String(state[name]);
+      if (document.activeElement !== range) range.value = String(Math.min(Number(range.max), state[name]));
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.preset) === state.screen ? "true" : "false");
+    });
+    document.querySelectorAll("[data-basis]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.basis === state.basis ? "true" : "false");
+    });
+
+    if (cardReady && document.getElementById("card-pop").open) showCard();
+  }
+
+  function publish() {
+    render();
+    writeQuery();
+  }
+
+  function postText() {
+    var m = model();
+    if (m.remaining <= 0) {
+      return "This life table ends at " + le().toFixed(1) + ". Nothing is left to spend.";
+    }
+    return [
+      fmtYears(m.phoneYears) + " of the " + fmtYears(m.remaining) + " I have left, on my phone.",
+      "",
+      fmtHours(state.screen) + " hours a day. I'm " + fmtPlaces(state.age, 0) + "."
+    ].join("\n");
+  }
+
+  var cardReady = false;
+  var cardFonts = (document.fonts && document.fonts.load)
+    ? document.fonts.load("500 64px Lora").then(function () {
+        return document.fonts.load("italic 500 64px Lora");
+      }).then(function () {
+        return document.fonts.load("600 44px Nunito");
+      }).then(function () {
+        cardReady = true;
+      }).catch(function () {
+        cardReady = true;
+      })
+    : Promise.resolve();
+
+  function cardCopy() {
+    var m = model();
+    if (m.remaining <= 0) {
+      return {
+        years: "0 years",
+        sentence: "This life table ends at " + le().toFixed(1) + ". Nothing is left to spend.",
+        detail: ""
+      };
+    }
+    return {
+      years: fmtYears(m.phoneYears),
+      sentence: "of the " + fmtYears(m.remaining) + " I have left, on my phone.",
+      detail: fmtHours(state.screen) + " hours a day. I'm " + fmtPlaces(state.age, 0) + "."
+    };
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    var words = String(text).split(/\s+/);
+    var lines = [];
+    var line = "";
+    words.forEach(function (word) {
+      if (!word) return;
+      var trial = line ? line + " " + word : word;
+      if (line && ctx.measureText(trial).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = trial;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function paintCard() {
+    var canvas = document.getElementById("card-canvas");
+    var ctx = canvas.getContext("2d");
+    var w = 1080;
+    var copy = cardCopy();
+    var x = 120;
+    var maxW = w - 240;
+
+    var size = 168;
+    ctx.font = "500 " + size + "px Lora, Palatino, serif";
+    while (size > 84 && ctx.measureText(copy.years).width > maxW) {
+      size -= 4;
+      ctx.font = "500 " + size + "px Lora, Palatino, serif";
+    }
+    ctx.font = "600 48px Nunito, sans-serif";
+    var sentence = wrapLines(ctx, copy.sentence, maxW);
+    var block = 52 + 48 + Math.round(size * 1.08) + 36 + sentence.length * 64 + (copy.detail ? 58 : 0);
+    var y = Math.max(120, Math.round((w - block) / 2));
+
+    ctx.clearRect(0, 0, w, w);
+    ctx.fillStyle = "#e6e2dc";
+    ctx.fillRect(0, 0, w, w);
+    ctx.beginPath();
+    ctx.roundRect(48, 48, w - 96, w - 96, 48);
+    ctx.fillStyle = "#f4f2ee";
+    ctx.fill();
+
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2a2724";
+    ctx.font = "500 46px Lora, Palatino, serif";
+    var brandA = "The Dopamine ";
+    var brandW = ctx.measureText(brandA).width;
+    ctx.fillText(brandA, x, y);
+    ctx.font = "italic 500 46px Lora, Palatino, serif";
+    ctx.fillText("Farm", x + brandW, y);
+    y += 52 + 48;
+
+    ctx.fillStyle = "#8f2d24";
+    ctx.font = "500 " + size + "px Lora, Palatino, serif";
+    ctx.fillText(copy.years, x, y);
+    y += Math.round(size * 1.08) + 36;
+
+    ctx.fillStyle = "#2a2724";
+    ctx.font = "600 48px Nunito, sans-serif";
+    sentence.forEach(function (line) {
+      ctx.fillText(line, x, y);
+      y += 64;
+    });
+    if (copy.detail) {
+      y += 12;
+      ctx.fillStyle = "#6b6560";
+      ctx.font = "600 34px Nunito, sans-serif";
+      ctx.fillText(copy.detail, x, y);
+    }
+  }
+
+  function showCard() {
+    paintCard();
+    var copy = cardCopy();
+    var img = document.getElementById("card-preview");
+    img.src = document.getElementById("card-canvas").toDataURL("image/png");
+    img.alt = [copy.years, copy.sentence, copy.detail].filter(Boolean).join(" ");
+  }
+
+  function cardBlob() {
+    return new Promise(function (resolve) {
+      document.getElementById("card-canvas").toBlob(resolve, "image/png");
+    });
+  }
+
+  function saveBlob(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "dopamine-farm.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function flash(message) {
+    var status = document.getElementById("pop-status");
+    status.textContent = message;
+    clearTimeout(flash.timer);
+    flash.timer = setTimeout(function () { status.textContent = ""; }, 3200);
+  }
+
+  async function copyText(text) {
+    var box = document.getElementById("post");
+    box.value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      box.hidden = true;
+      return true;
+    } catch (err) {
+      box.hidden = false;
+      box.focus();
+      box.select();
+      try {
+        if (document.execCommand("copy")) {
+          box.hidden = true;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+  }
+
+  ["age", "sleep", "work", "screen"].forEach(function (name) {
+    var range = document.getElementById("range-" + name);
+    var num = document.getElementById("hours-" + name);
+    range.addEventListener("input", function () {
+      setField(name, range.value);
+      publish();
+    });
+    num.addEventListener("focus", function () { num.select(); });
+    num.addEventListener("input", function () {
+      var raw = num.value;
+      var incomplete = raw === "" || raw === "." || raw === "-" || raw.endsWith(".");
+      setField(name, raw);
+      if (!incomplete && Math.abs(Number(raw) - state[name]) > 0.001) num.value = String(state[name]);
+      publish();
+    });
+    num.addEventListener("blur", function () { num.value = String(state[name]); });
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.capped = false;
+      state.screen = Number(btn.dataset.preset);
+      publish();
+    });
+  });
+
+  document.querySelectorAll("[data-basis]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.basis = btn.dataset.basis;
+      publish();
+    });
+  });
+
+  document.getElementById("open-card").addEventListener("click", async function () {
+    await cardFonts;
+    showCard();
+    document.getElementById("pop-status").textContent = "";
+    document.getElementById("post").hidden = true;
+    document.getElementById("card-pop").showModal();
+  });
+
+  document.getElementById("close-card").addEventListener("click", function () {
+    document.getElementById("card-pop").close();
+  });
+
+  document.getElementById("card-pop").addEventListener("click", function (event) {
+    if (event.target === event.currentTarget) event.currentTarget.close();
+  });
+
+  document.getElementById("copy-caption").addEventListener("click", async function () {
+    var ok = await copyText(postText());
+    flash(ok ? "Words copied." : "Clipboard blocked. The words are selected.");
+  });
+
+  document.getElementById("save-image").addEventListener("click", async function () {
+    showCard();
+    var blob = await cardBlob();
+    if (!blob) {
+      flash("Could not make the image.");
+      return;
+    }
+    saveBlob(blob);
+    flash("Saved dopamine-farm.png");
+  });
+
+  document.getElementById("share-image").addEventListener("click", async function () {
+    showCard();
+    var blob = await cardBlob();
+    if (!blob) {
+      flash("Could not make the image.");
+      return;
+    }
+    var file = new File([blob], "dopamine-farm.png", { type: "image/png" });
+    var text = postText();
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "The Dopamine Farm", text: text });
+        flash("Shared");
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    var copiedImage = false;
+    if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        copiedImage = true;
+      } catch (err) {}
+    }
+    var copiedWords = await copyText(text);
+    if (copiedImage) {
+      flash(copiedWords ? "Image and words copied. Paste them." : "Image copied.");
+      return;
+    }
+    saveBlob(blob);
+    flash(copiedWords
+      ? "Saved the image. Words copied. Paste both."
+      : "Saved the image.");
+  });
+
+  if (!document.fonts) cardReady = true;
+
+  assertMath();
+  readQuery();
+  render();
+
+  window.__farm = {
+    parts: parts,
+    model: model,
+    state: state,
+    postText: postText,
+    paintCard: paintCard,
+    showCard: showCard
+  };
+})();
+</script>
+</body>
+</html>
